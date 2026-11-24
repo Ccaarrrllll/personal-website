@@ -37,6 +37,12 @@
         </a>
     {% endif %}
 
+    {% if site.tryhackme %}
+        <a class="link" data-title="tryhackme.com/p/{{ site.tryhackme }}" href="https://tryhackme.com/p/{{ site.tryhackme }}" target="_blank" rel="noopener" alt="anchor link for tryhackme profile" aria-label="anchor link for tryhackme profile">
+            {% include icons/tryhackme.svg %}
+        </a>
+    {% endif %}
+
     {% if site.email %}
         <a class="link" data-title="{{ site.email }}" href="mailto:{{ site.email }}"  rel="noopener" alt="anchor link for email" aria-label="anchor link for email">
             <i class="fa-regular fa-envelope"></i>

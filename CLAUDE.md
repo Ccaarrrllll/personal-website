@@ -43,6 +43,11 @@ Personal Jekyll site (Ccaarrrllll), deployed via GitHub Pages at https://ccaarrr
 - Animation: the image zooms from its thumbnail into the centered view and back (FLIP-style, via the Web Animations API in `lightbox.js`), with a backdrop fade in CSS. Esc is routed through the animated close (`cancel` event). `--scrollbar-width` is set before opening so the page doesn't shift when `html` gets `overflow: hidden`. All motion is skipped under `prefers-reduced-motion`. If the thumbnail is scrolled off-screen on close, it fades instead of zooming back.
 - The dialog reuses the image's existing `src`, so lazy-loaded images load on click and the browser cache serves ones already seen.
 
+## Social links
+- Handles live in `_config.yml` (`twitter`, `youtube`, `linkedin`, `github`, `tryhackme`, `email`); `_includes/social-links.html` renders one block per handle, only if set. Most icons are Font Awesome (the kit swaps `<i>` for an inline `<svg>`, so the hover rule targets `.link > svg`).
+- Font Awesome has no TryHackMe icon, so its logo is a one-color inline SVG in `_includes/icons/tryhackme.svg` (`fill="currentColor"`, so it follows theme and hover like the FA icons), sized by `.icon-tryhackme` in `social-links.sass`. Add other brand icons FA lacks the same way.
+- TryHackMe badge on the About page was tried (2026-11-24) and dropped: the auto-updating `<script>` badge is hidden by ad blockers and its host (Vercel) can serve a bot-check page instead of JS; the static PNG doesn't update and the owner didn't like its sizing. Profile link in the socials instead.
+
 ## Security and CI
 - `Gemfile.lock` is tracked (it used to be gitignored, so CI resolved fresh gems on every build). Platforms: `x64-mingw-ucrt` and `x86_64-linux`; keep both when regenerating (`bundle lock --add-platform x86_64-linux`).
 - Update gems with `bundle update --patch` for stability; check advisories with `bundle-audit check --update` (`gem install bundler-audit`). Last audit (2026-11-17): clean after nokogiri 1.19.4 -> 1.19.7.
